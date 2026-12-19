@@ -1,0 +1,30 @@
+# Aurora Monitor - 全部单条编译指令
+# 目标编译器：TDM-GCC (x86 / 32-bit)，C++11，仅使用 Windows 原生库
+# 在工程根目录执行；先建立 obj 目录：mkdir obj
+# 共 18 条 g++ 单文件编译指令 + 1 条 windres 资源指令 + 1 条链接指令
+# 深色/浅色图标与版本版权信息由 res/aurora.rc 经 windres 编入 exe
+
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/main.cpp -o obj/src_main.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/application.cpp -o obj/src_core_application.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/config.cpp -o obj/src_core_config.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/exporter.cpp -o obj/src_core_exporter.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/i18n.cpp -o obj/src_core_i18n.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/logic.cpp -o obj/src_core_logic.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/core/metrics.cpp -o obj/src_core_metrics.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/explorer_watch.cpp -o obj/src_platform_explorer_watch.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/power.cpp -o obj/src_platform_power.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/sensors.cpp -o obj/src_platform_sensors.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/system_theme.cpp -o obj/src_platform_system_theme.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/tray.cpp -o obj/src_platform_tray.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/platform/win32_utils.cpp -o obj/src_platform_win32_utils.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/ui/inputdlg.cpp -o obj/src_ui_inputdlg.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/ui/overlay.cpp -o obj/src_ui_overlay.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/ui/renderer.cpp -o obj/src_ui_renderer.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/ui/settings.cpp -o obj/src_ui_settings.o
+g++ -std=c++11 -O2 -Wall -Wextra -Isrc -c src/ui/theme.cpp -o obj/src_ui_theme.o
+
+# 资源编译（两版图标 + VERSIONINFO 版权/版本信息一并打入 exe）
+windres -i res/aurora.rc -o obj/aurora_res.o -O coff
+
+# 链接（以上全部成功后执行）
+g++ -std=c++11 -O2 -mwindows -s -static-libgcc -static-libstdc++ -o AuroraMonitor.exe obj/src_main.o obj/src_core_application.o obj/src_core_config.o obj/src_core_exporter.o obj/src_core_i18n.o obj/src_core_logic.o obj/src_core_metrics.o obj/src_platform_explorer_watch.o obj/src_platform_power.o obj/src_platform_sensors.o obj/src_platform_system_theme.o obj/src_platform_tray.o obj/src_platform_win32_utils.o obj/src_ui_inputdlg.o obj/src_ui_overlay.o obj/src_ui_renderer.o obj/src_ui_settings.o obj/src_ui_theme.o obj/aurora_res.o -lkernel32 -luser32 -lgdi32 -lshell32 -lshlwapi -ladvapi32 -lole32 -loleaut32 -lcomctl32

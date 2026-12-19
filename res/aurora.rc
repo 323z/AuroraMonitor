@@ -1,0 +1,42 @@
+/* Aurora Monitor resource script (TDM-GCC x86 / windres)
+ * Two ICON resources: dark and light; the program switches by system theme.
+ * The first ICON also serves as the executable's Explorer icon.
+ * No Windows headers included; numeric IDs only, to avoid include-path issues.
+ */
+#define IDI_AURORA_DARK  101
+#define IDI_AURORA_LIGHT 102
+
+IDI_AURORA_DARK  ICON "res/aurora_icon.ico"
+IDI_AURORA_LIGHT ICON "res/aurora_icon_light.ico"
+
+/* Version and copyright info: ASCII only, to avoid codepage issues in windres.
+   The original Chinese copyright line is in LICENSE and the About dialog. */
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION     1,2,0,0
+ PRODUCTVERSION  1,2,0,0
+ FILEFLAGSMASK   0x3fL
+ FILEFLAGS       0x0L
+ FILEOS          0x40004L
+ FILETYPE        0x1L
+ FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "323z\0"
+            VALUE "FileDescription",  "Aurora System Pulse - desktop hardware status overlay\0"
+            VALUE "FileVersion",      "1.2.0.0\0"
+            VALUE "InternalName",     "AuroraMonitor\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 323z. Yuanbao-assisted generation. MIT License.\0"
+            VALUE "OriginalFilename", "AuroraMonitor.exe\0"
+            VALUE "ProductName",      "Aurora System Pulse\0"
+            VALUE "ProductVersion",   "1.2.0.0\0"
+            VALUE "Comments",         "MIT licensed; assisted by Yuanbao; zh-CN, zh-TW, en-GB, en-US\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
